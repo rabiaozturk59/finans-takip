@@ -1,0 +1,6 @@
+# Gerçek harcama verin GitHub'a gitmesin
+data/expenses.csv
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
