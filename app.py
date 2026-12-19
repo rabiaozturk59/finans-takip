@@ -81,6 +81,8 @@ c3.metric("Ortalama işlem", f"{ay_df['tutar'].mean():,.0f} TL")
 # Bütçe uyarıları
 st.subheader("Bütçe Durumu")
 kat_toplam = ay_df.groupby("kategori")["tutar"].sum()
+en_cok = kat_toplam.idxmax()
+st.info(f"Bu ay en çok harcama: {en_cok} ({kat_toplam.max():,.0f} TL)")
 for kat, harcanan in kat_toplam.items():
     limit = limitler.get(kat, 0)
     if limit > 0:
