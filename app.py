@@ -10,6 +10,7 @@ import streamlit as st
 
 GERCEK_VERI = Path("data/expenses.csv")                   # senin verin (GitHub'a gitmez)
 ORNEK_VERI = Path("data/sample/expenses_sample.csv")      # sahte örnek veri
+TEMIZ_VERI = Path("data/clean/gider_temiz.csv")
 KATEGORILER = ["Market", "Ulaşım", "Yeme-İçme", "Fatura", "Eğlence", "Giyim", "Sağlık", "Diğer"]
 
 st.set_page_config(page_title="Finans Takip", page_icon="💰", layout="wide")
@@ -23,7 +24,11 @@ def veri_yukle(yol: str, degisim_zamani: float) -> pd.DataFrame:
 
 
 def kaynak_sec() -> Path:
-    return GERCEK_VERI if GERCEK_VERI.exists() else ORNEK_VERI
+    if GERCEK_VERI.exists():
+        return GERCEK_VERI
+    if TEMIZ_VERI.exists():
+        return TEMIZ_VERI
+    return ORNEK_VERI
 
 
 def harcama_ekle(tarih, kategori, tutar, not_):
