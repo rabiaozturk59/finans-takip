@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from ingest import ekstre_temizle
 
 GERCEK_VERI = Path("data/expenses.csv")                   # senin verin (GitHub'a gitmez)
 ORNEK_VERI = Path("data/sample/expenses_sample.csv")      # sahte örnek veri
@@ -112,3 +113,10 @@ with g2:
 with st.expander("Bu ayın harcama listesi"):
     st.dataframe(ay_df.drop(columns="ay").sort_values("tarih", ascending=False),
                  use_container_width=True)
+st.divider()
+st.header("📄 Banka ekstresi yükle")
+yuklenen = st.file_uploader("Ekstre dosyası seç (CSV)", type="csv")
+if yuklenen is not None:
+    temiz = ekstre_temizle(yuklenen)
+    st.success(f"{len(temiz)} harcama okundu")
+    st.dataframe(temiz)
