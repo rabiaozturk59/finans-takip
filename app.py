@@ -113,6 +113,15 @@ with g2:
 with st.expander("Bu ayın harcama listesi"):
     st.dataframe(ay_df.drop(columns="ay").sort_values("tarih", ascending=False),
                  use_container_width=True)
+st.subheader("🚨 Olağandışı harcamalar")
+esik = st.slider("Hassasiyet (z eşiği)", 1.0, 3.0, 2.0, 0.1)
+grup = df.groupby("kategori")["tutar"]
+df["z"] = (df["tutar"] - grup.transform("mean")) / grup.transform("std")
+anormal = df[df["z"] > esik]
+if anormal.empty:
+    st.success("Bu eşikte olağandışı harcama yok.")
+else:
+    st.dataframe(anormal[["tarih", "kategori", "tutar", "z"]].round(2))
 st.divider()
 st.header("📄 Banka ekstresi yükle")
 yuklenen = st.file_uploader("Ekstre dosyası seç (CSV)", type="csv")
