@@ -113,6 +113,12 @@ with g2:
 with st.expander("Bu ayın harcama listesi"):
     st.dataframe(ay_df.drop(columns="ay").sort_values("tarih", ascending=False),
                  use_container_width=True)
+st.subheader("📈 Gelecek ay tahmini")
+aylik_toplam = df.groupby("ay")["tutar"].sum()
+if len(aylik_toplam) < 6:
+    st.info("Tahmin için en az 6 aylık veri gerekiyor.")
+else:
+    st.metric("Gelecek ay tahmini (son 3 ay ortalaması)", f"{aylik_toplam.tail(3).mean():,.0f} TL")
 st.subheader("🚨 Olağandışı harcamalar")
 esik = st.slider("Hassasiyet (z eşiği)", 1.0, 3.0, 2.0, 0.1)
 grup = df.groupby("kategori")["tutar"]
