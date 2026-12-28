@@ -6,7 +6,11 @@ Banka ekstresini temizleyen, harcamaları kategorilere ayıran, olağandışı h
 
 
 
-> \*\*Not:\*\* Projedeki tüm veri sentetik (sahte) örnek veridir, kişisel veri içermez. Sonuçlar yöntemi göstermek içindir, gerçek bir başarı iddiası değildir.
+> \\\*\\\*Not:\\\*\\\* Projedeki tüm veri sentetik (sahte) örnek veridir, kişisel veri içermez. Sonuçlar yöntemi göstermek içindir, gerçek bir başarı iddiası değildir.
+
+
+
+!\[Uygulama ekran görüntüsü](docs/ekran.png)
 
 
 
@@ -32,7 +36,7 @@ Banka ekstresini temizleyen, harcamaları kategorilere ayıran, olağandışı h
 
 \- \*\*Tahmin yöntemi seçimi:\*\* 18 aylık örnek veride son 3 ay test için ayrıldı. Son 3 ay ortalaması (ortalama hata 3.504 TL), doğrusal eğilimi (4.492 TL) geçti, bu yüzden basit yöntem seçildi.
 
-\- \*\*Yıl sonu simülasyonu (`monte\_carlo.py`):\*\* aylık toplamlardan 10.000 kez yeniden örnekleme (bootstrap). Yıllık harcamanın %5-%95 aralığı yaklaşık 195 bin - 234 bin TL. Varsayımlar: aylar birbirinden bağımsız, enflasyon ve mevsimsellik yok sayıldı.
+\- \*\*Yıl sonu simülasyonu (`monte\\\_carlo.py`):\*\* aylık toplamlardan 10.000 kez yeniden örnekleme (bootstrap). Yıllık harcamanın %5-%95 aralığı yaklaşık 195 bin - 234 bin TL. Varsayımlar: aylar birbirinden bağımsız, enflasyon ve mevsimsellik yok sayıldı.
 
 
 
@@ -44,9 +48,9 @@ Banka ekstresini temizleyen, harcamaları kategorilere ayıran, olağandışı h
 
 \- `categorizer.py`: kategori modelini değerlendirme betiği
 
-\- `anomaly.py`, `forecast.py`, `monte\_carlo.py`: analiz betikleri
+\- `anomaly.py`, `forecast.py`, `monte\\\_carlo.py`: analiz betikleri
 
-\- `generate\_sample\_data.py`: sahte örnek veri üretir
+\- `generate\\\_sample\\\_data.py`: sahte örnek veri üretir
 
 
 
@@ -56,7 +60,7 @@ Banka ekstresini temizleyen, harcamaları kategorilere ayıran, olağandışı h
 
 pip install -r requirements.txt
 
-python generate\_sample\_data.py
+python generate\\\_sample\\\_data.py
 
 streamlit run app.py
 
