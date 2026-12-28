@@ -10,7 +10,7 @@ Banka ekstresini temizleyen, harcamaları kategorilere ayıran, olağandışı h
 
 
 
-!\[Uygulama ekran görüntüsü](docs/ekran.png)
+!\[Uygulama Ekran görüntüsü](docs/ekran.png)
 
 
 
